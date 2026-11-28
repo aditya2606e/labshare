@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lab Code Bin</title>
+<style>
+  :root{
+    --bg:#0b0b12; --surface:#15151f; --surface-2:#1c1c28;
+    --border:rgba(255,255,255,.09); --text:#e9e9f0; --muted:#9a9aad;
+    --primary:#7c5cff; --primary-2:#b06bff; --accent:#38e0c8; --danger:#ef4444;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:24px 20px 80px}
+
+  header.top{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;flex-wrap:wrap;padding:8px 0 24px;
+    border-bottom:1px solid var(--border);margin-bottom:26px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
+  .brand .mark{width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--accent));box-shadow:0 0 16px rgba(124,92,255,.55)}
+  .brand small{display:block;font-size:.7rem;font-weight:500;color:var(--muted);letter-spacing:0}
+  .top-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:10px 18px;border-radius:11px;font:inherit;font-weight:600;font-size:.9rem;
+    border:1px solid transparent;cursor:pointer;
+    transition:transform .15s,box-shadow .2s,background .2s,border-color .2s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn--primary{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;box-shadow:0 8px 22px rgba(124,92,255,.32)}
+  .btn--primary:hover{box-shadow:0 10px 28px rgba(124,92,255,.48)}
+  .btn--ghost{background:rgba(255,255,255,.04);border-color:var(--border);color:var(--text)}
+  .btn--ghost:hover{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.08)}
+  .btn--sm{padding:7px 13px;font-size:.82rem;border-radius:9px}
+  .btn--danger{color:#ffb4b4;border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.08)}
+  .btn--danger:hover{background:rgba(239,68,68,.18)}
+
+  .notice{
+    background:rgba(56,224,200,.09);border:1px solid rgba(56,224,200,.3);
+    color:#a9f4e6;font-size:.87rem;padding:12px 16px;border-radius:12px;margin-bottom:22px;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  .notice--violet{background:rgba(124,92,255,.1);border-color:rgba(124,92,255,.32);color:#d7ccff}
+
+  .empty{
+    text-align:center;padding:70px 20px;color:var(--muted);
+    border:1px dashed var(--border);border-radius:var(--radius);background:rgba(255,255,255,.015);
+  }
+  .empty strong{display:block;color:var(--text);font-size:1.05rem;margin-bottom:6px}
+
+  .list{display:flex;flex-direction:column;gap:16px}
+  .card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    overflow:hidden;transition:border-color .2s,box-shadow .2s;
+  }
+  .card:hover{border-color:rgba(124,92,255,.42);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .card__head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--surface-2);border-bottom:1px solid var(--border)}
+  .card__title{font-weight:700;font-size:.98rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .card__meta{font-size:.72rem;color:var(--muted);font-weight:500;white-space:nowrap}
+  .card__body{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+  pre.code{
+    background:#0d0d14;border:1px solid var(--border);border-radius:10px;
+    padding:14px;overflow:auto;max-height:230px;
+    font-family:"JetBrains Mono",Consolas,"Courier New",monospace;
+    font-size:.82rem;line-height:1.6;white-space:pre;color:#d5d5e8;
+  }
+  .card__foot{display:flex;gap:9px;flex-wrap:wrap}
+
+  .modal{position:fixed;inset:0;background:rgba(6,6,10,.78);backdrop-filter:blur(6px);z-index:60;display:flex;align-items:center;justify-content:center;padding:20px}
+  .modal[hidden]{display:none}
+  .sheet{
+    width:100%;max-width:720px;background:var(--surface);border:1px solid var(--border);
+    border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px;
+    max-height:90vh;overflow:auto;box-shadow:0 30px 70px rgba(0,0,0,.6);
+  }
+  .sheet h2{font-size:1.1rem}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field label{font-size:.82rem;font-weight:500;color:var(--muted)}
+  input[type=text],textarea{
+    font:inherit;color:var(--text);background:rgba(0,0,0,.3);
+    border:1px solid var(--border);border-radius:10px;padding:11px 13px;width:100%;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  textarea{
+    font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:.85rem;
+    line-height:1.6;resize:vertical;min-height:220px;white-space:pre;tab-size:2;
+  }
+  input:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(124,92,255,.18)}
+  input::placeholder,textarea::placeholder{color:#5b5b70}
+  .sheet__actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+  .sheet__actions .spacer{margin-right:auto}
+
+  .toast{
+    position:fixed;bottom:26px;left:50%;transform:translate(-50%,140%);
+    background:var(--accent);color:#05221d;font-weight:700;font-size:.88rem;
+    padding:11px 22px;border-radius:999px;z-index:90;transition:transform .3s ease;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:center;max-width:90vw;
+  }
+  .toast.show{transform:translate(-50%,0)}
+  .toast.err{background:var(--danger);color:#fff}
+
+  .hint{font-size:.78rem;color:var(--muted);text-align:center;margin-top:30px;line-height:1.7}
+  .hint code{background:rgba(255,255,255,.07);padding:1px 6px;border-radius:5px;font-size:.76rem}
+  @media(max-width:560px){
+    .card__head{flex-wrap:wrap}
+    .card__foot .btn{flex:1}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="mark"></span>
+      <span>Lab Code Bin<small>paste · title · copy anywhere</small></span>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn--ghost" id="exportBtn">⬇ Export site</button>
+      <button class="btn btn--ghost" id="shareBtn">🔗 Share link</button>
+      <button class="btn btn--primary" id="newBtn">+ New lab</button>
+    </div>
+  </header>
+
+  <div class="notice" id="importNotice" hidden>
+    <span id="importText"></span>
+    <button class="btn btn--ghost btn--sm" id="importClose">Dismiss</button>
+  </div>
+
+  <div class="notice notice--violet" id="embedNotice" hidden>
+    <span id="embedText"></span>
+    <button class="btn btn--ghost btn--sm" id="embedClose">Dismiss</button>
+  </div>
+
+  <main id="list" class="list"></main>
+
+  <div class="empty" id="empty">
+    <strong>Abhi koi lab save nahi hai</strong>
+    "+ New lab" dabao, title (jaise <em>Lab 10</em>) aur code paste karo.
+  </div>
+
+  <p class="hint">
+    Data isi browser me (localStorage) safe rehta hai — server pe kuch nahi jata.<br />
+    <b>Base link pe labs dikhane ke liye:</b> labs bharo → <code>⬇ Export site</code> → nayi <code>index.html</code> download hogi
+    → usko Netlify ke Deploys page pe dobara drop kar do. Bas.<br />
+    <b>Jaldi copy karne ke liye:</b> <code>🔗 Share link</code> ek link deta hai jisme saara code encoded hota hai.
+  </p>
+</div>
+
+<!-- Editor modal -->
+<div class="modal" id="editor" hidden>
+  <div class="sheet">
+    <h2 id="editorTitle">New lab</h2>
+    <div class="field">
+      <label for="fTitle">Title</label>
+      <input type="text" id="fTitle" placeholder="e.g. Lab 10" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label for="fCode">Code</label>
+      <textarea id="fCode" placeholder="Yahan code paste karo..." spellcheck="false"></textarea>
+    </div>
+    <div class="sheet__actions">
+      <button class="btn btn--ghost spacer" id="deleteBtn" hidden>🗑 Delete</button>
+      <button class="btn btn--ghost" id="cancelBtn">Cancel</button>
+      <button class="btn btn--primary" id="saveBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+const KEY = "labbin.v1";
+let snippets = [];
+let editingId = null;
+
+/* ---------------- storage ---------------- */
+function uid(){ return Math.random().toString(36).slice(2, 10); }
+
+function load(){
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY));
+    if (Array.isArray(raw)) snippets = raw;
+  } catch (e) { snippets = []; }
+}
+function persist(){
+  try { localStorage.setItem(KEY, JSON.stringify(snippets)); } catch (e) {}
+}
+
+/* ---------------- base64url helpers ---------------- */
+function b64encode(bytes){
+  let bin = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk){
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function b64decode(str){
+  const s = str.replace(/-/g, "+").replace(/_/g, "/");
+  const pad = s.length % 4 ? "=".repeat(4 - (s.length % 4)) : "";
+  const bin = atob(s + pad);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+/* ---------------- compress / decompress payload ---------------- */
+async function pack(text){
+  const raw = new TextEncoder().encode(text);
+  if (typeof CompressionStream === "function"){
+    try {
+      const stream = new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+      return "d" + b64encode(new Uint8Array(await new Response(stream).arrayBuffer()));
+    } catch (e) { /* fall back to raw */ }
+  }
+  return "r" + b64encode(raw);
+}
+async function unpack(payload){
+  const mode = payload[0];
+  const bytes = b64decode(payload.slice(1));
+  if (mode === "r") return new TextDecoder().decode(bytes);
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return await new Response(stream).text();
+}
+
+/* ---------------- ui helpers ---------------- */
+const $ = (id) => document.getElementById(id);
+let toastTimer = null;
+
+function toast(msg, isErr){
+  const el = $("toast");
+  el.textContent = msg;
+  el.className = "toast show" + (isErr ? " err" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = "toast" + (isErr ? " err" : ""); }, 2600);
+}
+
+async function copyText(text){
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e2) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+}
+
+function relTime(ts){
+  const diff = Date.now() - ts;
+  const m = Math.floor(diff / 60000);
+  if (m < 1) return "just now";
+  if (m < 60) return m + "m ago";
+  const h = Math.floor(m / 60);
+  if (h < 24) return h + "h ago";
+  return Math.floor(h / 24) + "d ago";
+}
+
+/* ---------------- render ---------------- */
+function render(){
+  const list = $("list");
+  list.innerHTML = "";
+  $("empty").hidden = snippets.length > 0;
+
+  snippets.forEach((s) => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const head = document.createElement("div");
+    head.className = "card__head";
+    const title = document.createElement("div");
+    title.className = "card__title";
+    title.textContent = s.title || "Untitled";
+    const meta = document.createElement("div");
+    meta.className = "card__meta";
+    meta.textContent = s.code.length + " chars · " + relTime(s.updated);
+    head.append(title, meta);
+
+    const body = document.createElement("div");
+    body.className = "card__body";
+    const pre = document.createElement("pre");
+    pre.className = "code";
+    pre.textContent = s.code;
+    body.appendChild(pre);
+
+    const foot = document.createElement("div");
+    foot.className = "card__foot";
+
+    const copyBtn = document.createElement("button");
+    copyBtn.className = "btn btn--primary btn--sm";
+    copyBtn.textContent = "📋 Copy code";
+    copyBtn.onclick = async () => {
+      (await copyText(s.code)) ? toast("Code copied!") : toast("Copy failed", true);
+    };
+
+    const editBtn = document.createElement("button");
+    editBtn.className = "btn btn--ghost btn--sm";
+    editBtn.textContent = "✏ Edit";
+    editBtn.onclick = () => openEditor(s.id);
+
+    foot.append(copyBtn, editBtn);
+    card.append(head, body, foot);
+    list.appendChild(card);
+  });
+}
+
+/* ---------------- editor ---------------- */
+function openEditor(id){
+  editingId = id || null;
+  const s = id ? snippets.find((x) => x.id === id) : null;
+  $("editorTitle").textContent = id ? "Edit lab" : "New lab";
+  $("fTitle").value = s ? s.title : "";
+  $("fCode").value = s ? s.code : "";
+  $("deleteBtn").hidden = !id;
+  $("editor").hidden = false;
+  $("fTitle").focus();
+}
+
+function closeEditor(){
+  $("editor").hidden = true;
+  editingId = null;
+}
+
+function saveEditor(){
+  const title = $("fTitle").value.trim() || "Untitled";
+  const code = $("fCode").value;
+  if (!code.trim()){ toast("Code khali hai", true); $("fCode").focus(); return; }
+
+  if (editingId){
+    const s = snippets.find((x) => x.id === editingId);
+    if (s){ s.title = title; s.code = code; s.updated = Date.now(); }
+  } else {
+    snippets.unshift({ id: uid(), title, code, updated: Date.now() });
+  }
+  sortAndSave();
+  closeEditor();
+  toast("Saved!");
+}
+
+function sortAndSave(){
+  snippets.sort((a, b) => b.updated - a.updated);
+  persist();
+  render();
+}
+
+function deleteCurrent(){
+  if (!editingId) return;
+  if (!confirm("Ye lab delete karna hai?")) return;
+  snippets = snippets.filter((x) => x.id !== editingId);
+  persist();
+  closeEditor();
+  render();
+  toast("Deleted");
+}
+
+/* ---------------- merge helper ---------------- */
+function mergeLabs(items){
+  let added = 0;
+  items.forEach((item) => {
+    if (!item || typeof item.code !== "string") return;
+    const title = String(item.title || "Untitled");
+    if (snippets.some((s) => s.title === title && s.code === item.code)) return;
+    snippets.unshift({ id: uid(), title, code: item.code, updated: Date.now() });
+    added++;
+  });
+  return added;
+}
+
+/* ---------------- share link ---------------- */
+async function shareAll(){
+  if (!snippets.length){ toast("Pehle koi lab add karo", true); return; }
+  const payload = await pack(JSON.stringify(snippets.map(({ title, code }) => ({ title, code }))));
+  const url = location.origin + location.pathname + "#s=" + payload;
+  if (await copyText(url)){
+    toast("Link copied! Kisi bhi PC pe khol lo");
+  } else {
+    prompt("Link copy karo:", url);
+  }
+}
+
+async function importFromHash(){
+  const hash = location.hash;
+  if (!hash.startsWith("#s=")) return;
+  const payload = hash.slice(3);
+  if (!payload) return;
+  try {
+    const data = JSON.parse(await unpack(payload));
+    if (!Array.isArray(data) || !data.length) return;
+    const added = mergeLabs(data);
+    if (added){
+      sortAndSave();
+      $("importText").textContent = added + " lab(s) link se import ho gaye ✔ — ab copy kar sakte ho.";
+      $("importNotice").hidden = false;
+      toast(added + " lab(s) imported");
+    } else {
+      $("importText").textContent = "Ye labs pehle se saved hain.";
+      $("importNotice").hidden = false;
+    }
+  } catch (e) {
+    toast("Link padha nahi ja saka", true);
+  }
+}
+
+/* ---------------- embedded labs (base link ke liye) ---------------- */
+function loadEmbedded(){
+  // Sirf tab load karo jab is browser me kuch saved na ho —
+  // warna apni local state (delete/edit) override ho jati hai.
+  if (snippets.length) return;
+  const data = window.EMBEDDED_LABS;
+  if (!Array.isArray(data) || !data.length) return;
+  const added = mergeLabs(data);
+  if (added){
+    sortAndSave();
+    $("embedText").textContent = added + " lab(s) is site me embedded hain ✔ — seedha Copy karo.";
+    $("embedNotice").hidden = false;
+  }
+}
+
+/* ---------------- export site ---------------- */
+async function exportSite(){
+  if (!snippets.length){ toast("Pehle koi lab add karo", true); return; }
+
+  const data = JSON.stringify(snippets.map(({ title, code }) => ({ title, code })));
+  const safe = data.replace(/<\//g, "<\\/");
+  const inject = "<script>window.EMBEDDED_LABS=" + safe + ";<\/script>";
+
+  let html;
+  try {
+    const base = location.href.split("#")[0];
+    const res = await fetch(base, { cache: "no-store" });
+    if (!res.ok) throw new Error("bad status");
+    html = await res.text();
+  } catch (e) {
+    html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  }
+
+  if (!/<\/head>/i.test(html)){ toast("Export failed — head tag nahi mila", true); return; }
+  html = html.replace(/<\/head>/i, inject + "\n</head>");
+
+  const blob = new Blob([html], { type: "text/html" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "index.html";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast("index.html download ho gayi — ab Netlify pe drop karo");
+}
+
+/* ---------------- events ---------------- */
+$("newBtn").onclick = () => openEditor(null);
+$("shareBtn").onclick = shareAll;
+$("exportBtn").onclick = exportSite;
+$("cancelBtn").onclick = closeEditor;
+$("saveBtn").onclick = saveEditor;
+$("deleteBtn").onclick = deleteCurrent;
+$("importClose").onclick = () => { $("importNotice").hidden = true; };
+$("embedClose").onclick = () => { $("embedNotice").hidden = true; };
+
+$("editor").addEventListener("click", (e) => { if (e.target === $("editor")) closeEditor(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("editor").hidden) closeEditor();
+  if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && !$("editor").hidden) saveEditor();
+});
+$("fCode").addEventListener("keydown", (e) => {
+  if (e.key === "Tab"){
+    e.preventDefault();
+    const ta = e.target, start = ta.selectionStart, end = ta.selectionEnd;
+    ta.value = ta.value.slice(0, start) + "  " + ta.value.slice(end);
+    ta.selectionStart = ta.selectionEnd = start + 2;
+  }
+});
+
+/* ---------------- boot ---------------- */
+load();
+loadEmbedded();
+render();
+importFromHash();
+</script>
+</body>
+</html>
