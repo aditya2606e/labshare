@@ -150,7 +150,7 @@
   <p class="hint">
     Data isi browser me (localStorage) safe rehta hai — server pe kuch nahi jata.<br />
     <b>Base link pe labs dikhane ke liye:</b> labs bharo → <code>⬇ Export site</code> → nayi <code>index.html</code> download hogi
-    → usko Netlify ke Deploys page pe dobara drop kar do. Bas.<br />
+    → wahi file repo me update kar do. Bas.<br />
     <b>Jaldi copy karne ke liye:</b> <code>🔗 Share link</code> ek link deta hai jisme saara code encoded hota hai.
   </p>
 </div>
@@ -463,7 +463,7 @@ async function exportSite(){
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  toast("index.html download ho gayi — ab Netlify pe drop karo");
+  toast("index.html download ho gayi — isko repo me update kar do");
 }
 
 /* ---------------- events ---------------- */
