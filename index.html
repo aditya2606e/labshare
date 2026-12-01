@@ -32,7 +32,7 @@
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
     padding:10px 18px;border-radius:11px;font:inherit;font-weight:600;font-size:.9rem;
-    border:1px solid transparent;cursor:pointer;
+    border:1px solid transparent;cursor:pointer;text-decoration:none;
     transition:transform .15s,box-shadow .2s,background .2s,border-color .2s;
   }
   .btn:active{transform:scale(.97)}
@@ -116,7 +116,7 @@
   }
 </style>
 
-<script>window.EMBEDDED_LABS=[{"title":"Lab 1 - Class, Object, and Constructors","code":"class Student {\n    int rollNo;\n    String name;\n    double marks;\n\n    // Parameterized constructor\n    Student(int rollNo, String name, double marks) {\n        this.rollNo = rollNo;\n        this.name = name;\n        this.marks = marks;\n    }\n\n    void display() {\n        System.out.println(\"Roll No : \" + rollNo);\n        System.out.println(\"Name : \" + name);\n        System.out.println(\"Marks : \" + marks);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Student s1 = new Student(101, \"Rahul\", 85.5);\n        Student s2 = new Student(102, \"Sneha\", 91.0);\n        s1.display();\n        System.out.println();\n        s2.display();\n    }\n}"},{"title":"Lab 2 - Method Overloading and static Keyword","code":"class Calculator {\n    // Method overloading\n    int add(int a, int b) {\n        return a + b;\n    }\n    int add(int a, int b, int c) {\n        return a + b + c;\n    }\n    double add(double a, double b) {\n        return a + b;\n    }\n}\n\nclass Student {\n    static String college = \"DYPIU\";\n    int rollNo;\n    String name;\n\n    Student(int rollNo, String name) {\n        this.rollNo = rollNo;\n        this.name = name;\n    }\n\n    static void displayCollege() {\n        System.out.println(\"College: \" + college);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Calculator c = new Calculator();\n        System.out.println(c.add(10, 20));\n        System.out.println(c.add(10, 20, 30));\n        System.out.println(c.add(10.5, 20.5));\n        Student.displayCollege();\n    }\n}\n\n/* Expected Output:\n30\n60\n31.0\nCollege: DYPIU\n*/"},{"title":"Lab 3 - Single and Multilevel Inheritance","code":"class Animal {\n    void eat() {\n        System.out.println(\"Animal eats food\");\n    }\n}\n\nclass Dog extends Animal {\n    void bark() {\n        System.out.println(\"Dog barks\");\n    }\n}\n\nclass Puppy extends Dog {\n    void play() {\n        System.out.println(\"Puppy plays\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Dog d = new Dog();\n        d.eat();\n        d.bark();\n        System.out.println();\n        Puppy p = new Puppy();\n        p.eat();\n        p.bark();\n        p.play();\n    }\n}"},{"title":"Lab 4 - Interfaces and Abstract Classes","code":"abstract class Shape {\n    abstract void area();\n    void display() {\n        System.out.println(\"This is a shape\");\n    }\n}\n\ninterface Printable {\n    void print();\n}\n\nclass Circle extends Shape implements Printable {\n    double radius;\n\n    Circle(double radius) {\n        this.radius = radius;\n    }\n\n    void area() {\n        System.out.println(\"Area of Circle = \" + (Math.PI * radius * radius));\n    }\n\n    public void print() {\n        System.out.println(\"Circle is printable\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Circle c = new Circle(5);\n        c.display();\n        c.area();\n        c.print();\n    }\n}"},{"title":"Lab 5 - User-Defined Packages","code":"// ---- Creating a Package ----\n// File: mypack/Calculator.java\npackage mypack;\n\npublic class Calculator {\n    public int add(int a, int b) {\n        return a + b;\n    }\n    public int multiply(int a, int b) {\n        return a * b;\n    }\n}\n// Compile:\n// javac -d . Calculator.java\n\n// ---- Importing the Package ----\n// File: Main.java\nimport mypack.Calculator;\n\npublic class Main {\n    public static void main(String[] args) {\n        Calculator c = new Calculator();\n        System.out.println(\"Addition = \" + c.add(10, 20));\n        System.out.println(\"Multiplication = \" + c.multiply(10, 20));\n    }\n}\n\n/* Expected Output:\nAddition = 30\nMultiplication = 200\n*/"},{"title":"Lab 6 - Exception Handling and User-Defined Exceptions","code":"class InvalidAgeException extends Exception {\n    InvalidAgeException(String message) {\n        super(message);\n    }\n}\n\npublic class Main {\n    static void checkAge(int age) throws InvalidAgeException {\n        if (age \u003c 18) {\n            throw new InvalidAgeException(\"Age must be 18 or above\");\n        }\n        System.out.println(\"Eligible for voting\");\n    }\n\n    public static void main(String[] args) {\n        try {\n            checkAge(16);\n        }\n        catch (InvalidAgeException e) {\n            System.out.println(\"Exception: \" + e.getMessage());\n        }\n        finally {\n            System.out.println(\"Program completed\");\n        }\n    }\n}"},{"title":"Lab 7 - File ReadWrite Operations","code":"import java.io.*;\n\npublic class FileDemo {\n    public static void main(String[] args) {\n        try {\n            FileWriter writer = new FileWriter(\"student.txt\");\n            writer.write(\"Student Name: Rahul\\n\");\n            writer.write(\"Roll No: 101\\n\");\n            writer.write(\"Marks: 85\");\n            writer.close();\n\n            BufferedReader reader =\n                new BufferedReader(new FileReader(\"student.txt\"));\n            String line;\n            System.out.println(\"File Contents:\");\n            while ((line = reader.readLine()) != null) {\n                System.out.println(line);\n            }\n            reader.close();\n        }\n        catch (IOException e) {\n            System.out.println(\"File error: \" + e.getMessage());\n        }\n    }\n}"},{"title":"Lab 8 - Multithreaded Application","code":"class MyThread extends Thread {\n    private String threadName;\n\n    MyThread(String threadName) {\n        this.threadName = threadName;\n    }\n\n    public void run() {\n        for (int i = 1; i \u003c= 5; i++) {\n            System.out.println(threadName + \" : \" + i);\n            try {\n                Thread.sleep(500);\n            }\n            catch (InterruptedException e) {\n                System.out.println(threadName + \" interrupted\");\n            }\n        }\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        MyThread t1 = new MyThread(\"Thread-1\");\n        MyThread t2 = new MyThread(\"Thread-2\");\n        t1.start();\n        t2.start();\n    }\n}"},{"title":"Lab 9 - ArrayList, HashMap, and Iterators","code":"import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // ArrayList\n        ArrayList\u003cString\u003e names = new ArrayList\u003c\u003e();\n        names.add(\"Amit\");\n        names.add(\"Sneha\");\n        names.add(\"Rahul\");\n        names.add(\"Priya\");\n\n        System.out.println(\"ArrayList:\");\n        Iterator\u003cString\u003e itr = names.iterator();\n        while (itr.hasNext()) {\n            System.out.println(itr.next());\n        }\n\n        // HashMap\n        HashMap\u003cInteger, String\u003e students = new HashMap\u003c\u003e();\n        students.put(101, \"Amit\");\n        students.put(102, \"Sneha\");\n        students.put(103, \"Rahul\");\n\n        System.out.println(\"\\nHashMap:\");\n        for (Map.Entry\u003cInteger, String\u003e entry : students.entrySet()) {\n            System.out.println(entry.getKey() + \" : \" + entry.getValue());\n        }\n    }\n}\n\n/* Expected Output:\nArrayList:\nAmit\nSneha\nRahul\nPriya\n\nHashMap:\n101 : Amit\n102 : Sneha\n103 : Rahul\n*/"},{"title":"Lab 10 - Simple GUI Application Using Swing","code":"import javax.swing.*;\nimport java.awt.*;\nimport java.awt.event.*;\n\npublic class LoginForm extends JFrame implements ActionListener {\n    JTextField username;\n    JPasswordField password;\n    JButton login;\n\n    LoginForm() {\n        setTitle(\"Login Form\");\n        setSize(400, 250);\n        setLayout(new GridLayout(3, 2));\n        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n\n        add(new JLabel(\"Username:\"));\n        username = new JTextField();\n        add(username);\n\n        add(new JLabel(\"Password:\"));\n        password = new JPasswordField();\n        add(password);\n\n        login = new JButton(\"Login\");\n        login.addActionListener(this);\n        add(new JLabel(\"\"));\n        add(login);\n\n        setVisible(true);\n    }\n\n    public void actionPerformed(ActionEvent e) {\n        String user = username.getText();\n        String pass = new String(password.getPassword());\n        if (user.equals(\"admin\") \u0026\u0026 pass.equals(\"1234\")) {\n            JOptionPane.showMessageDialog(this, \"Login Successful\");\n        } else {\n            JOptionPane.showMessageDialog(this, \"Invalid Username or Password\");\n        }\n    }\n\n    public static void main(String[] args) {\n        new LoginForm();\n    }\n}"},{"title":"Lab 11 - Event Handling using ActionListener and MouseListener","code":"import javax.swing.*;\nimport java.awt.*;\nimport java.awt.event.*;\n\npublic class EventDemo extends JFrame implements ActionListener, MouseListener {\n    JButton button;\n    JLabel label;\n\n    EventDemo() {\n        setTitle(\"Event Handling Demo\");\n        setSize(500, 300);\n        setLayout(new FlowLayout());\n\n        button = new JButton(\"Click Me\");\n        label = new JLabel(\"Move or click the mouse\");\n\n        button.addActionListener(this);\n        addMouseListener(this);\n\n        add(button);\n        add(label);\n\n        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);\n        setVisible(true);\n    }\n\n    public void actionPerformed(ActionEvent e) {\n        label.setText(\"Button Clicked\");\n    }\n\n    public void mouseClicked(MouseEvent e) {\n        label.setText(\"Mouse Clicked at: \" + e.getX() + \", \" + e.getY());\n    }\n    public void mousePressed(MouseEvent e) { }\n    public void mouseReleased(MouseEvent e) { }\n    public void mouseEntered(MouseEvent e) {\n        label.setText(\"Mouse Entered\");\n    }\n    public void mouseExited(MouseEvent e) {\n        label.setText(\"Mouse Exited\");\n    }\n\n    public static void main(String[] args) {\n        new EventDemo();\n    }\n}"},{"title":"Lab 12 - Mini Project Banking Management System","code":"import java.util.*;\n\nclass Account {\n    int accountNumber;\n    String name;\n    String pin;\n    double balance;\n    ArrayList\u003cString\u003e history = new ArrayList\u003c\u003e();\n\n    Account(int accountNumber, String name, String pin, double balance) {\n        this.accountNumber = accountNumber;\n        this.name = name;\n        this.pin = pin;\n        this.balance = balance;\n        history.add(\"Account created. Opening Balance: Rs. \" + balance);\n    }\n\n    void deposit(double amount) {\n        if (amount \u003c= 0) {\n            System.out.println(\"Invalid amount!\");\n            return;\n        }\n        balance += amount;\n        history.add(\"Deposited: Rs. \" + amount);\n        System.out.println(\"Amount deposited successfully!\");\n    }\n\n    void withdraw(double amount) {\n        if (amount \u003c= 0) {\n            System.out.println(\"Invalid amount!\");\n        }\n        else if (amount \u003e balance) {\n            System.out.println(\"Insufficient balance!\");\n        }\n        else {\n            balance -= amount;\n            history.add(\"Withdrawn: Rs. \" + amount);\n            System.out.println(\"Amount withdrawn successfully!\");\n        }\n    }\n\n    void checkBalance() {\n        System.out.println(\"Current Balance: Rs. \" + balance);\n    }\n\n    void showHistory() {\n        System.out.println(\"\\n----- TRANSACTION HISTORY -----\");\n        for (String transaction : history) {\n            System.out.println(transaction);\n        }\n    }\n}\n\npublic class BankingSystem {\n    static Scanner sc = new Scanner(System.in);\n    static HashMap\u003cInteger, Account\u003e accounts = new HashMap\u003c\u003e();\n    static int accountCounter = 1001;\n\n    public static void main(String[] args) {\n        int choice;\n        do {\n            System.out.println(\"\\n================================\");\n            System.out.println(\"    BANKING MANAGEMENT SYSTEM\");\n            System.out.println(\"================================\");\n            System.out.println(\"1. Create Account\");\n            System.out.println(\"2. Deposit Money\");\n            System.out.println(\"3. Withdraw Money\");\n            System.out.println(\"4. Check Balance\");\n            System.out.println(\"5. Transfer Money\");\n            System.out.println(\"6. Transaction History\");\n            System.out.println(\"7. Display All Accounts\");\n            System.out.println(\"8. Exit\");\n            System.out.print(\"\\nEnter your choice: \");\n            choice = sc.nextInt();\n\n            switch (choice) {\n                case 1:\n                    createAccount();\n                    break;\n                case 2:\n                    depositMoney();\n                    break;\n                case 3:\n                    withdrawMoney();\n                    break;\n                case 4:\n                    checkBalance();\n                    break;\n                case 5:\n                    transferMoney();\n                    break;\n                case 6:\n                    transactionHistory();\n                    break;\n                case 7:\n                    displayAccounts();\n                    break;\n                case 8:\n                    System.out.println(\"Thank you for using our banking system!\");\n                    break;\n                default:\n                    System.out.println(\"Invalid choice! Try again.\");\n            }\n        } while (choice != 8);\n        sc.close();\n    }\n\n    static void createAccount() {\n        sc.nextLine();\n        System.out.print(\"Enter Account Holder Name: \");\n        String name = sc.nextLine();\n        System.out.print(\"Create 4-digit PIN: \");\n        String pin = sc.nextLine();\n        if (!pin.matches(\"\\\\d{4}\")) {\n            System.out.println(\"PIN must contain exactly 4 digits!\");\n            return;\n        }\n        System.out.print(\"Enter Opening Balance: \");\n        double balance = sc.nextDouble();\n        if (balance \u003c 0) {\n            System.out.println(\"Balance cannot be negative!\");\n            return;\n        }\n        int number = accountCounter++;\n        Account account = new Account(number, name, pin, balance);\n        accounts.put(number, account);\n        System.out.println(\"\\nAccount Created Successfully!\");\n        System.out.println(\"Account Number: \" + number);\n    }\n\n    static Account authenticate() {\n        System.out.print(\"Enter Account Number: \");\n        int number = sc.nextInt();\n        System.out.print(\"Enter PIN: \");\n        String pin = sc.next();\n        Account account = accounts.get(number);\n        if (account == null) {\n            System.out.println(\"Account not found!\");\n            return null;\n        }\n        if (!account.pin.equals(pin)) {\n            System.out.println(\"Incorrect PIN!\");\n            return null;\n        }\n        return account;\n    }\n\n    static void depositMoney() {\n        Account account = authenticate();\n        if (account == null) return;\n        System.out.print(\"Enter Deposit Amount: \");\n        double amount = sc.nextDouble();\n        account.deposit(amount);\n    }\n\n    static void withdrawMoney() {\n        Account account = authenticate();\n        if (account == null) return;\n        System.out.print(\"Enter Withdrawal Amount: \");\n        double amount = sc.nextDouble();\n        account.withdraw(amount);\n    }\n\n    static void checkBalance() {\n        Account account = authenticate();\n        if (account == null) return;\n        account.checkBalance();\n    }\n\n    static void transferMoney() {\n        Account sender = authenticate();\n        if (sender == null) return;\n        System.out.print(\"Enter Receiver Account Number: \");\n        int receiverNumber = sc.nextInt();\n        Account receiver = accounts.get(receiverNumber);\n        if (receiver == null) {\n            System.out.println(\"Receiver account not found!\");\n            return;\n        }\n        if (sender == receiver) {\n            System.out.println(\"Cannot transfer to the same account!\");\n            return;\n        }\n        System.out.print(\"Enter Transfer Amount: \");\n        double amount = sc.nextDouble();\n        if (amount \u003c= 0 || amount \u003e sender.balance) {\n            System.out.println(\"Invalid amount or insufficient balance!\");\n            return;\n        }\n        sender.balance -= amount;\n        receiver.balance += amount;\n        sender.history.add(\"Transferred Rs. \" + amount +\n                           \" to Account \" + receiverNumber);\n        receiver.history.add(\"Received Rs. \" + amount +\n                             \" from Account \" + sender.accountNumber);\n        System.out.println(\"Money transferred successfully!\");\n    }\n\n    static void transactionHistory() {\n        Account account = authenticate();\n        if (account == null) return;\n        account.showHistory();\n    }\n\n    static void displayAccounts() {\n        System.out.println(\"\\n----- ALL BANK ACCOUNTS -----\");\n        if (accounts.isEmpty()) {\n            System.out.println(\"No accounts available.\");\n            return;\n        }\n        for (Account account : accounts.values()) {\n            System.out.println(\"\\nAccount Number: \" + account.accountNumber);\n            System.out.println(\"Holder Name: \" + account.name);\n            System.out.println(\"Balance: Rs. \" + account.balance);\n        }\n    }\n}"}];</script>
+<script>window.EMBEDDED_LABS=[];</script>
 </head>
 <body>
 <div class="wrap">
@@ -126,10 +126,10 @@
       <span>Lab Code Bin<small>paste · title · copy anywhere</small></span>
     </div>
     <div class="top-actions">
-      <button class="btn btn--ghost" id="zipBtn">⬇ Download ZIP</button>
+      <a class="btn btn--primary" id="zipBtn" href="Lab_1_to_12_Codes_TXT.zip" download>⬇ Download ZIP</a>
       <button class="btn btn--ghost" id="exportBtn">⬇ Export site</button>
       <button class="btn btn--ghost" id="shareBtn">🔗 Share link</button>
-      <button class="btn btn--primary" id="newBtn">+ New lab</button>
+      <button class="btn btn--ghost" id="newBtn">+ New lab</button>
     </div>
   </header>
 
@@ -146,8 +146,8 @@
   <main id="list" class="list"></main>
 
   <div class="empty" id="empty">
-    <strong>Abhi koi lab save nahi hai</strong>
-    "+ New lab" dabao, title (jaise <em>Lab 10</em>) aur code paste karo.
+    <strong>Site pe kuch nahi hai</strong>
+    Upar <code>⬇ Download ZIP</code> se saara lab code ek zip file me download kar lo.
   </div>
 
   <p class="hint">
@@ -155,7 +155,7 @@
     <b>Base link pe labs dikhane ke liye:</b> labs bharo → <code>⬇ Export site</code> → nayi <code>index.html</code> download hogi
     → wahi file repo me update kar do. Bas.<br />
     <b>Jaldi copy karne ke liye:</b> <code>🔗 Share link</code> ek link deta hai jisme saara code encoded hota hai.<br />
-    <b>Saara code ek saath:</b> <code>⬇ Download ZIP</code> se sabhi labs .txt files ki ek zip ban jaati hai.
+    <b>Saara code ek saath:</b> upar <code>⬇ Download ZIP</code> se saare labs ki zip file seedha download ho jaati hai.
   </p>
 </div>
 
@@ -470,96 +470,10 @@ async function exportSite(){
   toast("index.html download ho gayi — isko repo me update kar do");
 }
 
-/* ---------------- zip download ---------------- */
-function crc32(bytes){
-  let crc = 0xFFFFFFFF;
-  for (let i = 0; i < bytes.length; i++){
-    crc ^= bytes[i];
-    for (let k = 0; k < 8; k++){
-      crc = (crc & 1) ? (0xEDB88320 ^ (crc >>> 1)) : (crc >>> 1);
-    }
-  }
-  return (crc ^ 0xFFFFFFFF) >>> 0;
-}
-
-function makeZip(files){
-  const enc = new TextEncoder();
-  const u16 = (n) => [n & 0xFF, (n >>> 8) & 0xFF];
-  const u32 = (n) => [n & 0xFF, (n >>> 8) & 0xFF, (n >>> 16) & 0xFF, (n >>> 24) & 0xFF];
-  const local = [], central = [];
-  let offset = 0;
-
-  files.forEach((f) => {
-    const name = enc.encode(f.name);
-    const crc = crc32(f.data);
-    const size = f.data.length;
-
-    const header = new Uint8Array([].concat(
-      u32(0x04034b50), u16(20), u16(0x0800), u16(0),
-      u16(0), u16(0),
-      u32(crc), u32(size), u32(size),
-      u16(name.length), u16(0)
-    ));
-    local.push(header, name, f.data);
-
-    central.push(new Uint8Array([].concat(
-      u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0),
-      u16(0), u16(0),
-      u32(crc), u32(size), u32(size),
-      u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0),
-      u32(offset)
-    )), name);
-
-    offset += header.length + name.length + size;
-  });
-
-  let cdSize = 0;
-  central.forEach((c) => { cdSize += c.length; });
-  const cdOffset = offset;
-
-  const end = new Uint8Array([].concat(
-    u32(0x06054b50), u16(0), u16(0),
-    u16(files.length), u16(files.length),
-    u32(cdSize), u32(cdOffset), u16(0)
-  ));
-
-  const all = local.concat(central, [end]);
-  let total = 0;
-  all.forEach((c) => { total += c.length; });
-  const out = new Uint8Array(total);
-  let pos = 0;
-  all.forEach((c) => { out.set(c, pos); pos += c.length; });
-  return out;
-}
-
-function downloadZip(){
-  if (!snippets.length){ toast("Pehle koi lab add karo", true); return; }
-  const enc = new TextEncoder();
-  const used = {};
-  const files = snippets.map((s, i) => {
-    let base = (s.title || "lab" + (i + 1)).replace(/[\\/:*?"<>|]/g, "_").trim() || "lab" + (i + 1);
-    let name = base + ".txt";
-    if (used[name]){ used[name] += 1; name = base + " (" + used[name] + ").txt"; }
-    else { used[name] = 1; }
-    return { name, data: enc.encode(s.code) };
-  });
-
-  const blob = new Blob([makeZip(files)], { type: "application/zip" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "lab-codes.zip";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  toast("ZIP download ho gayi (" + files.length + " files)");
-}
-
 /* ---------------- events ---------------- */
 $("newBtn").onclick = () => openEditor(null);
 $("shareBtn").onclick = shareAll;
 $("exportBtn").onclick = exportSite;
-$("zipBtn").onclick = downloadZip;
 $("cancelBtn").onclick = closeEditor;
 $("saveBtn").onclick = saveEditor;
 $("deleteBtn").onclick = deleteCurrent;
